@@ -1,0 +1,6 @@
+{
+  "name": "Zapline — On-Chain Trading",
+  "description": "The first fully integrated on-chain trading experience. Trade smarter, faster, and safer directly from your favorite DeFi apps and terminals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

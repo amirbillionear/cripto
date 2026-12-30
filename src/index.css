@@ -1,0 +1,318 @@
+@import "tailwindcss";
+
+/* Local Persian Fonts from amirbillionear/amirbillionear (129 KB total) */
+@font-face {
+  font-family: "Peyda";
+  src: url("/fonts/PeydaWeb-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/fonts/PeydaWeb-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Peyda";
+  src: url("/fonts/PeydaWeb-SemiBold.woff2") format("woff2");
+  font-weight: 600 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Morabba";
+  src: url("/fonts/Morabba-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Morabba";
+  src: url("/fonts/Morabba-ExtraBold.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: "Peyda", -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+  --font-display: "Morabba", "Peyda", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-violet-core: #9312ff;
+  --color-violet-top: #a020ff;
+  --color-violet-bottom: #7a1cf8;
+  --color-profit: #45b558;
+  --color-loss: #f03b2a;
+  --color-ink: #f7f7f8;
+  --color-muted: #8b8988;
+}
+
+:root {
+  color-scheme: dark;
+  background-color: #000000;
+  color: #f7f7f8;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: #000000;
+  color: #f7f7f8;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display-grotesk {
+  font-family: var(--font-display);
+}
+
+.font-latin-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.zapline-btn-violet {
+  background: linear-gradient(180deg, #a020ff 0%, #7a1cf8 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 0 22px rgba(147, 18, 255, 0.35),
+    0 6px 18px rgba(96, 12, 185, 0.3);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zapline-btn-violet:hover {
+  filter: brightness(1.1);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    0 0 32px rgba(160, 32, 255, 0.62),
+    0 8px 26px rgba(122, 28, 248, 0.48);
+  transform: translateY(-1px);
+}
+
+.zapline-btn-violet:active {
+  transform: translateY(0);
+}
+
+.zapline-btn-dark {
+  background: linear-gradient(180deg, rgba(28, 24, 38, 0.92) 0%, rgba(16, 14, 22, 0.94) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.zapline-btn-dark:hover {
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    0 0 22px rgba(147, 18, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.zapline-btn-dark:active {
+  transform: translateY(0);
+}
+
+.zapline-brand-gradient {
+  background: linear-gradient(180deg, #e5c6ff 0%, #b14cff 52%, #7a1cf8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.zapline-dashboard-surface {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 10, 21, 0.95) 0%,
+    rgba(8, 7, 13, 0.97) 36%,
+    rgba(5, 4, 8, 0.985) 100%
+  );
+  border-top: 1px solid rgba(190, 125, 255, 0.65);
+  border-left: 1px solid rgba(147, 18, 255, 0.34);
+  border-right: 1px solid rgba(147, 18, 255, 0.34);
+  box-shadow:
+    0 -18px 64px rgba(147, 18, 255, 0.26),
+    0 -2px 18px rgba(176, 86, 255, 0.32),
+    inset 0 1px 0 rgba(232, 200, 255, 0.45),
+    inset 0 18px 42px rgba(147, 18, 255, 0.08);
+  backdrop-filter: blur(8px);
+  contain: layout style;
+}
+
+.zapline-top-beam {
+  background: linear-gradient(
+    90deg,
+    rgba(147, 18, 255, 0) 0%,
+    rgba(147, 18, 255, 0.55) 18%,
+    rgba(229, 187, 255, 0.95) 50%,
+    rgba(147, 18, 255, 0.55) 82%,
+    rgba(147, 18, 255, 0) 100%
+  );
+}
+
+/* Single Entrance Timeline (compositor-only, fast settle) */
+@keyframes navFadeDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes headlineWipeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+@keyframes fadeRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes panelRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes innerSettle {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.anim-nav {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: navFadeDown 560ms cubic-bezier(0.16, 1, 0.3, 1) 40ms forwards;
+}
+
+.anim-line-1 {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: headlineWipeUp 680ms cubic-bezier(0.16, 1, 0.3, 1) 140ms forwards;
+}
+
+.anim-line-2 {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: headlineWipeUp 680ms cubic-bezier(0.16, 1, 0.3, 1) 240ms forwards;
+}
+
+.anim-lede {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fadeRise 580ms cubic-bezier(0.16, 1, 0.3, 1) 360ms forwards;
+}
+
+.anim-cta {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: fadeRise 540ms cubic-bezier(0.16, 1, 0.3, 1) 450ms forwards;
+}
+
+.anim-panel {
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: panelRise 760ms cubic-bezier(0.16, 1, 0.3, 1) 500ms forwards;
+}
+
+.anim-dash-sidebar {
+  opacity: 0;
+  animation: innerSettle 520ms cubic-bezier(0.16, 1, 0.3, 1) 640ms forwards;
+}
+
+.anim-dash-topbar {
+  opacity: 0;
+  animation: innerSettle 480ms cubic-bezier(0.16, 1, 0.3, 1) 700ms forwards;
+}
+
+.anim-dash-stats {
+  opacity: 0;
+  animation: innerSettle 520ms cubic-bezier(0.16, 1, 0.3, 1) 760ms forwards;
+}
+
+.anim-dash-chart {
+  opacity: 0;
+  animation: innerSettle 560ms cubic-bezier(0.16, 1, 0.3, 1) 830ms forwards;
+}
+
+.anim-dash-calendar {
+  opacity: 0;
+  animation: innerSettle 540ms cubic-bezier(0.16, 1, 0.3, 1) 900ms forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-nav,
+  .anim-line-1,
+  .anim-line-2,
+  .anim-lede,
+  .anim-cta,
+  .anim-panel,
+  .anim-dash-sidebar,
+  .anim-dash-topbar,
+  .anim-dash-stats,
+  .anim-dash-chart,
+  .anim-dash-calendar {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    will-change: auto !important;
+  }
+
+  .zapline-btn-violet,
+  .zapline-btn-dark {
+    transition: none !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
